@@ -115,6 +115,19 @@ After cloning the repo, restart ComfyUI and refresh the browser.
 > ![LoRA Strength GUI](assets/readme/LoRA_Strength_GUI.png)
 > </details>
 
+### 🔨 Seed
+
+> One seed for any number of samplers, with a history of the seeds you ran.
+>
+> <details>
+> <summary>ℹ️ <i>See More Information</i></summary>
+>
+> - **Random** rolls a new seed on every run and shows the one it used, so switching to **Fixed** keeps your last image's seed.
+> - Typing, stepping (arrow keys, Shift for ±10) or the **New** button picks a seed and fixes it.
+> - If you change the seed, **Last run** brings back the one you ran before.
+> - **Seed history** keeps the last 50 seeds you ran, across workflows. Click one to use it, or copy, export and clear them. It is stored in your browser, not in workflows or images.
+> </details>
+
 ## Development
 
 Clone the repository into `ComfyUI/custom_nodes`. You need Node.js 24 and pnpm; `corepack enable` installs the pinned pnpm version.

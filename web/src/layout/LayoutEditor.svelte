@@ -23,6 +23,7 @@
   import { layoutEditorNode } from "@/views";
   import { uploadReferenceImage, type ReferenceImage } from "./api";
   import { readClipboardText, writeClipboardText } from "@/shared/clipboard";
+  import { downloadBlob } from "@/shared/download";
   import { readClipboardImage } from "./clipboard";
   import { editorModel, editorTitles, importPromptText, previewPrompt } from "./models";
   import { duplicateRegions, removeRegions } from "./regions";
@@ -215,12 +216,7 @@
   }
   function downloadInvalidState() {
     if (invalidState === null) return;
-    const url = URL.createObjectURL(new Blob([invalidState], { type: "text/plain;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "neriss-editor-state.txt";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 0);
+    downloadBlob(new Blob([invalidState], { type: "text/plain;charset=utf-8" }), "neriss-editor-state.txt");
   }
   function resetInvalidState() {
     if (!confirmReset) {

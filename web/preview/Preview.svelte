@@ -9,6 +9,7 @@
   import { emptyStrengthState, LORA_NODE_ID } from "@/lora/state";
   import { openLayoutEditor, openLoraEditor, openPresetEditor } from "@/views";
   import { previewState } from "./fixtures";
+  import SeedPreview from "./SeedPreview.svelte";
 
   const params = new URLSearchParams(window.location.search);
   const requestedModel = z.enum(["moss", "ideogram"]).catch("moss").parse(params.get("model"));
@@ -94,7 +95,7 @@
     connectResolutionSelector(selector);
     if (params.get("lora") === "1") openLoraEditor(loraNode);
     else if (params.get("manager") === "1") openPresetEditor();
-    else open(requestedModel);
+    else if (params.get("seed") !== "1") open(requestedModel);
     return () => selector.onRemoved?.call(selector);
   });
 </script>
@@ -120,6 +121,7 @@
   </label>
   <pre data-testid="lora-state">{loraStateJson}</pre>
   <p data-testid="lora-globals">MODEL {loraModelStrength} / CLIP {loraClipStrength}</p>
+  {#if params.get("seed") === "1"}<SeedPreview />{/if}
   <label
     >Resolution Selector preset
     <select

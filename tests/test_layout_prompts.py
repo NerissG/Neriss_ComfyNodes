@@ -595,6 +595,7 @@ class LayoutPromptTests(unittest.TestCase):
                 "Neriss_ResolutionSelector",
                 "Neriss_ScaleImageToMegapixels",
                 "Neriss_LoraBlockStrengthEditor",
+                "Neriss_Seed",
             },
         )
         self.assertTrue(all(schema.category.startswith("Neriss/") for schema in schemas.values()))

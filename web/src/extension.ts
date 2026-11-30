@@ -10,6 +10,7 @@ import { encodeEditorState, parseEditorState, type EditorState } from "@/layout/
 import { editorModel, editorNodeIds, importPromptText } from "@/layout/models";
 import { LORA_NODE_ID } from "@/lora/state";
 import { connectResolutionSelector, linkSquaredStep, RESOLUTION_SELECTOR_NODE_ID } from "@/resolution/selector";
+import { createSeedWidget, SEED_WIDGET_TYPE } from "@/seed/widget";
 import { openLayoutEditor, openLoraEditor, openPresetEditor } from "@/views";
 
 const OPEN_EDITOR_LABEL = "Open Layout Editor";
@@ -119,6 +120,7 @@ if (comfyModuleResult.isOk()) {
       document.body.appendChild(host);
       mount(App, { target: host });
     },
+    getCustomWidgets: () => ({ [SEED_WIDGET_TYPE]: createSeedWidget }),
     async beforeRegisterNodeDef(nodeType: ComfyNodeType, nodeData: ComfyNodeData) {
       const nodeDataResult = parseComfyNodeData(nodeData);
       if (nodeDataResult.isErr()) return;

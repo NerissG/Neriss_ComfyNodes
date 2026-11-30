@@ -7,6 +7,7 @@ from .image_resize_megapixels import NerissScaleImageToMegapixels
 from .lora_strength_editor import NerissLoraBlockStrengthEditor
 from .moss_prompt_editor import NerissMossLayoutPromptEditor
 from .resolution_selector import NerissResolutionSelector
+from .seed import NerissSeed
 
 
 class NerissComfyNodesExtension(ComfyExtension):
@@ -17,4 +18,5 @@ class NerissComfyNodesExtension(ComfyExtension):
             NerissResolutionSelector,
             NerissScaleImageToMegapixels,
             NerissLoraBlockStrengthEditor,
+            NerissSeed,
         ]

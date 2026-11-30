@@ -12,7 +12,7 @@ This repo is a ComfyUI custom node package with Python nodes and a Svelte/TypeSc
 - `web/src/comfy/`: Comfy host integration: HTTP transport (`requestJson`), node widgets and node-type hooks, and runtime guards.
 - `web/src/ui/`: feature-agnostic Svelte components (`Dialog`, `Icon`, `NumberField`, `SearchInput`, `ToggleGroup`, `Alert`, `AsyncState`) and `theme.css`.
 - `web/src/shared/`: feature-agnostic TypeScript utilities such as undo history and bounded JSON parsing.
-- `web/src/layout/`, `lora/`, `resolution/`, `settings/`: one folder per feature. Model-specific layout code lives in `layout/ideogram/` and `layout/moss/`.
+- `web/src/layout/`, `lora/`, `resolution/`, `seed/`, `settings/`: one folder per feature. Model-specific layout code lives in `layout/ideogram/` and `layout/moss/`.
 
 ### Frontend Naming
 

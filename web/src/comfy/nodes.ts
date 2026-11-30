@@ -28,6 +28,15 @@ function resizeNode(node: ComfyNode) {
   node.setDirtyCanvas?.call(node, true, true);
 }
 
+/** Drops the empty space below a node whose content has a fixed height. Width is left alone. */
+export function fitNodeHeight(node: ComfyNode) {
+  const height = node.computeSize?.call(node)[1];
+  if (!node.size || height === undefined || node.size[1] <= height) return;
+  // Assigned rather than passed to `setSize`, which would call the resize hooks again.
+  node.size = [node.size[0], height];
+  node.setDirtyCanvas?.call(node, true, true);
+}
+
 export function hideWidget(node: ComfyNode, name: string) {
   const widget = findWidget(node, name);
   if (!widget) return;

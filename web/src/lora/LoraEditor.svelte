@@ -5,6 +5,7 @@
   import type { ComfyNode } from "@/comfy/types";
   import { formatAppError } from "@/errors";
   import { readClipboardText, writeClipboardText } from "@/shared/clipboard";
+  import { downloadBlob } from "@/shared/download";
   import { createHistory, recordHistory, redoHistory, undoHistory, type History } from "@/shared/history";
   import Alert from "@/ui/Alert.svelte";
   import Dialog from "@/ui/Dialog.svelte";
@@ -282,12 +283,7 @@
       .split(/[\\/]/)
       .at(-1)
       ?.replace(/\.safetensors$/i, "");
-    const url = URL.createObjectURL(result.value);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${stem || "lora"}-strengths.safetensors`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 0);
+    downloadBlob(result.value, `${stem || "lora"}-strengths.safetensors`);
   }
 </script>
 

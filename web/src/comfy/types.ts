@@ -7,7 +7,13 @@ export type ComfyExtension = {
   setup?: () => void | Promise<void>;
   beforeRegisterNodeDef?: (nodeType: ComfyNodeType, nodeData: ComfyNodeData, app: ComfyApp) => void | Promise<void>;
   nodeCreated?: (node: ComfyNode) => void | Promise<void>;
+  getCustomWidgets?: () => Record<string, ComfyWidgetConstructor>;
 };
+
+export type ComfyWidgetConstructor = (
+  node: ComfyDomNode,
+  name: string,
+) => { widget: ComfyWidget; minWidth?: number; minHeight?: number };
 
 export type ComfyNode = {
   id: number | string;
@@ -17,10 +23,29 @@ export type ComfyNode = {
   inputs?: ComfyInputSlot[];
   addWidget(type: "button", name: string, value: unknown, callback: () => void): ComfyWidget;
   removeInput?: (index: number) => void;
+  size?: [number, number];
   computeSize?: () => [number, number];
+  findResizeDirection?: (x: number, y: number) => "NE" | "SE" | "SW" | "NW" | undefined;
   setSize?: (size: [number, number]) => void;
   setDirtyCanvas?: (dirty: boolean, foreground: boolean) => void;
+  properties?: Record<string, unknown>;
+  onAdded?: (this: ComfyNode, ...args: unknown[]) => void;
+  onConfigure?: (this: ComfyNode, ...args: unknown[]) => void;
   onRemoved?: (this: ComfyNode) => void;
+};
+
+export type ComfyDomNode = ComfyNode & {
+  addDOMWidget(name: string, type: string, element: HTMLElement, options: ComfyDomWidgetOptions): ComfyWidget;
+};
+
+export type ComfyDomWidgetOptions = {
+  getValue: () => unknown;
+  setValue: (value: unknown) => void;
+  getMinHeight: () => number;
+  getMaxHeight: () => number;
+  afterResize: () => void;
+  margin: number;
+  socketless: boolean;
 };
 
 export type ComfyInputSlot = {
@@ -55,6 +80,12 @@ export type ComfyWidget = {
   };
   callback?: (value: unknown) => void;
   computeSize?: (width?: number) => [number, number];
+  /** Runs before every prompt of a batch is built. */
+  beforeQueued?: () => void;
+  /** Supplies the prompt value; only called for nodes that are part of the prompt. */
+  serializeValue?: () => unknown;
+  /** Runs after the server accepted the prompt. */
+  afterQueued?: () => void;
 };
 
 export type ComfyAppModule = {
