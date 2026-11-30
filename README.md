@@ -122,10 +122,13 @@ After cloning the repo, restart ComfyUI and refresh the browser.
 > <details>
 > <summary>ℹ️ <i>See More Information</i></summary>
 >
+> - Connect `seed` to every sampler that should share it.
 > - **Random** rolls a new seed on every run and shows the one it used, so switching to **Fixed** keeps your last image's seed.
 > - Typing, stepping (arrow keys, Shift for ±10) or the **New** button picks a seed and fixes it.
 > - If you change the seed, **Last run** brings back the one you ran before.
 > - **Seed history** keeps the last 50 seeds you ran, across workflows. Click one to use it, or copy, export and clear them. It is stored in your browser, not in workflows or images.
+>
+> ![Seed Node](assets/readme/Seed_Node.png)
 > </details>
 
 ## Development
