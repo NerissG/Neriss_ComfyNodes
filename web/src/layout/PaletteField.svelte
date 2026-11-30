@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from "@/ui/Icon.svelte";
   import { onDestroy, onMount, tick } from "svelte";
   import { on } from "svelte/events";
   import { ResultAsync } from "neverthrow";
@@ -229,10 +230,7 @@
             class="quiet icon-button"
             aria-label="Pick color from screen"
             title="Pick color from screen"
-            onclick={pickFromScreen}
-            ><svg viewBox="0 0 16 16" aria-hidden="true"
-              ><path d="M10.5 2.5l3 3M9 4l3 3-6.5 6.5H2.5v-3z M11.8 1.7a1.4 1.4 0 0 1 2 2L12 5.5 10.5 4z" /></svg
-            ></button
+            onclick={pickFromScreen}><Icon name="eyedropper" size={15} /></button
           >{/if}
       </div>
       <div class="picker-row">
@@ -269,10 +267,7 @@
           aria-pressed={favorite}
           aria-label={favorite ? "Remove from favorites" : "Add to favorites"}
           title={favorite ? "Remove from favorites" : "Add to favorites"}
-          onclick={() => current && toggleFavorite(current)}
-          ><svg viewBox="0 0 16 16" aria-hidden="true"
-            ><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" /></svg
-          ></button
+          onclick={() => current && toggleFavorite(current)}><Icon name="star" size={15} /></button
         >
         <button type="button" class="quiet danger" onclick={() => active !== null && remove(active)}>Remove</button>
       </div>
@@ -407,18 +402,10 @@
     height: 28px;
     padding: 0;
   }
-  .icon-button svg {
-    width: 15px;
-    height: 15px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.3;
-    stroke-linejoin: round;
-  }
   .icon-button.favorite {
     color: var(--accent);
   }
-  .icon-button.favorite svg {
+  .icon-button.favorite > :global(.neriss-icon) {
     fill: currentColor;
   }
   .hex-input {

@@ -1571,7 +1571,7 @@ for (const model of ["moss", "ideogram"] satisfies EditorModel[]) {
       "Preview",
     ];
     await expect(flyout.getByRole("button")).toHaveCount(labels.length);
-    const icons = flyout.locator("svg.icon[aria-hidden='true']");
+    const icons = flyout.locator("svg.neriss-icon[aria-hidden='true']");
     await expect(icons).toHaveCount(labels.length);
     for (const icon of await icons.all()) {
       await expect(icon).toHaveCSS("fill", "none");

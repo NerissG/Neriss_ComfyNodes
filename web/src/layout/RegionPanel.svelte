@@ -310,11 +310,7 @@
             title={region.bbox ? "Zoom to region" : "No box yet - draw on canvas"}
             onclick={() => (region.bbox ? zoomTo(region) : onredraw(region.id))}
           >
-            {#if region.bbox}<svg viewBox="0 0 16 16" aria-hidden="true"
-                ><circle cx="6.5" cy="6.5" r="4" /><path d="m10 10 4 4M6.5 4.5v4M4.5 6.5h4" /></svg
-              >{:else}<svg viewBox="0 0 16 16" aria-hidden="true"
-                ><path d="M6 3H3v3M10 3h3v3M3 10v3h3M13 10v3h-3M8 5v6M5 8h6" /></svg
-              >{/if}
+            <Icon name={region.bbox ? "zoom-in" : "draw-box"} size={14} />
           </button>
           <button
             type="button"
@@ -323,15 +319,14 @@
             title="Add child"
             onclick={() => addRegion(region)}
           >
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v8h5M11 6v8M7 10h8" /></svg>
+            <Icon name="add-child" size={14} />
           </button>
           <button
             type="button"
             class="quiet region-icon region-delete"
             aria-label={`Delete region ${index + 1}`}
             title="Delete region and its children"
-            onclick={() => onremove([region.id])}
-            ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg></button
+            onclick={() => onremove([region.id])}><Icon name="close" size={14} /></button
           >
         </div>
       </div>

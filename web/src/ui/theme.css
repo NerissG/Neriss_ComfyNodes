@@ -135,6 +135,9 @@
   align-items: center;
   gap: 6px;
 }
+.neriss-theme .neriss-icon {
+  flex: 0 0 auto;
+}
 .neriss-theme :is(input, select, textarea)[aria-invalid="true"] {
   border-color: var(--danger);
 }

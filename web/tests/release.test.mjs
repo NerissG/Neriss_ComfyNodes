@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { createRequire } from "node:module";
 import { before, test } from "node:test";
+import { URL, fileURLToPath } from "node:url";
 import { buildReleaseArtifacts, verifyReleaseArtifacts, verifyReleaseNotices } from "../scripts/release-artifacts.ts";
 
 const require = createRequire(import.meta.url);
@@ -24,18 +25,26 @@ async function releaseDirectory(context) {
 test("production output includes complete notices for every bundled runtime dependency", async () => {
   const notices = artifacts.find((file) => file.name === "THIRD_PARTY_NOTICES.md")?.content.toString("utf8");
   assert.equal(typeof notices, "string");
-  for (const [name, licenseFile] of [
-    ["svelte", "LICENSE.md"],
-    ["zod", "LICENSE"],
-    ["neverthrow", "LICENSE"],
+  const svelte = require.resolve("svelte/package.json");
+  // Lucide and clsx do not export their package.json; Svelte bundles clsx for spread class attributes.
+  for (const [name, license, metadataPath, licenseFile] of [
+    ["svelte", "MIT", svelte, "LICENSE.md"],
+    ["zod", "MIT", require.resolve("zod/package.json"), "LICENSE"],
+    ["neverthrow", "MIT", require.resolve("neverthrow/package.json"), "LICENSE"],
+    [
+      "@lucide/svelte",
+      "ISC",
+      fileURLToPath(new URL("../node_modules/@lucide/svelte/package.json", import.meta.url)),
+      "LICENSE",
+    ],
+    ["clsx", "MIT", join(dirname(dirname(createRequire(svelte).resolve("clsx"))), "package.json"), "license"],
   ]) {
-    const metadataPath = require.resolve(`${name}/package.json`);
     const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
-    const license = await readFile(join(dirname(metadataPath), licenseFile), "utf8");
-    assert.ok(notices.includes(`## ${name} - ${metadata.version} (MIT)`));
-    assert.ok(notices.includes(license.trim()), `Missing full ${name} copyright/permission notice`);
+    const text = await readFile(join(dirname(metadataPath), licenseFile), "utf8");
+    assert.ok(notices.includes(`## ${name} - ${metadata.version} (${license})`));
+    assert.ok(notices.includes(text.trim()), `Missing full ${name} copyright/permission notice`);
   }
-  assert.equal((notices.match(/^## /gm) ?? []).length, 3);
+  assert.equal((notices.match(/^## /gm) ?? []).length, 5);
 });
 
 test("release check accepts the complete current production output", async (context) => {

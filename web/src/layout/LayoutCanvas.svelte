@@ -358,8 +358,7 @@
           onclick={onundo}
           aria-label="Undo"
           aria-keyshortcuts={shortcutLabel("history.undo", shortcuts, true) || undefined}
-          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg
-          ><span class="tool-tip"
+          ><Icon name="undo" size={17} /><span class="tool-tip"
             >Undo{#if shortcutLabel("history.undo", shortcuts)}<kbd>{shortcutLabel("history.undo", shortcuts)}</kbd
               >{/if}</span
           ></button
@@ -370,8 +369,7 @@
           onclick={onredo}
           aria-label="Redo"
           aria-keyshortcuts={shortcutLabel("history.redo", shortcuts, true) || undefined}
-          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg
-          ><span class="tool-tip"
+          ><Icon name="redo" size={17} /><span class="tool-tip"
             >Redo{#if shortcutLabel("history.redo", shortcuts)}<kbd>{shortcutLabel("history.redo", shortcuts)}</kbd
               >{/if}</span
           ></button
@@ -385,9 +383,7 @@
           aria-label="Focus"
           aria-keyshortcuts={shortcutLabel("view.focus", shortcuts, true) || undefined}
           onclick={() => (focused = !focused)}
-          ><svg viewBox="0 0 24 24" aria-hidden="true"
-            ><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="2.5" /></svg
-          ><span class="tool-tip"
+          ><Icon name="focus" size={17} /><span class="tool-tip"
             >Show only the selected region{#if shortcutLabel("view.focus", shortcuts)}<kbd
                 >{shortcutLabel("view.focus", shortcuts)}</kbd
               >{/if}</span
@@ -399,13 +395,9 @@
           aria-pressed={!overlays}
           aria-label={overlays ? "Hide boxes" : "Show boxes"}
           onclick={() => (overlays = !overlays)}
-          ><svg viewBox="0 0 24 24" aria-hidden="true"
-            ><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle
-              cx="12"
-              cy="12"
-              r="3"
-            />{#if !overlays}<path d="M3 3l18 18" />{/if}</svg
-          ><span class="tool-tip">{overlays ? "Hide boxes" : "Show boxes"}</span></button
+          ><Icon name={overlays ? "show" : "hide"} size={17} /><span class="tool-tip"
+            >{overlays ? "Hide boxes" : "Show boxes"}</span
+          ></button
         >
         <button
           type="button"
@@ -413,9 +405,7 @@
           aria-expanded={sidebarOpen}
           aria-keyshortcuts={shortcutLabel("view.toggleSidebar", shortcuts, true) || undefined}
           onclick={() => (sidebarOpen = !sidebarOpen)}
-          ><svg viewBox="0 0 24 24" aria-hidden="true"
-            ><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" /></svg
-          ><span class="tool-tip"
+          ><Icon name="panel" size={17} /><span class="tool-tip"
             >{sidebarOpen ? "Hide panel" : "Edit panel"}{#if shortcutLabel("view.toggleSidebar", shortcuts)}<kbd
                 >{shortcutLabel("view.toggleSidebar", shortcuts)}</kbd
               >{/if}</span
@@ -456,10 +446,7 @@
                 await tick();
                 fileMenuAnchor.querySelector<HTMLButtonElement>(".file-menu button")?.focus();
               }
-            }}
-            ><svg viewBox="0 0 24 24" aria-hidden="true"
-              ><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6" /></svg
-            ></button
+            }}><Icon name="file" size={17} /></button
           >
           {#if showMenu}
             <div id="neriss-editor-file-menu" class="file-menu" role="group" aria-label="Import and export actions">
@@ -468,14 +455,10 @@
           {/if}
         </div>
         <button type="button" aria-label="Editor settings" onclick={onsettings}
-          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6" /></svg><span
-            class="tool-tip">Editor settings</span
-          ></button
+          ><Icon name="settings" size={17} /><span class="tool-tip">Editor settings</span></button
         >
         <button type="button" aria-label="Close editor" onclick={onclose}
-          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg><span class="tool-tip"
-            >Close<kbd>Esc</kbd></span
-          ></button
+          ><Icon name="close" size={17} /><span class="tool-tip">Close<kbd>Esc</kbd></span></button
         >
       </div>
     </div>
@@ -712,15 +695,6 @@
     background: var(--accent-bg);
     border-color: var(--accent-line);
     color: var(--accent);
-  }
-  .tool-palette svg {
-    width: 17px;
-    height: 17px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
   .tool-tip {
     display: none;

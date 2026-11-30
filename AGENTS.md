@@ -19,6 +19,7 @@ This repo is a ComfyUI custom node package with Python nodes and a Svelte/TypeSc
 - Each feature has one view named `<Feature>Editor.svelte` (`LayoutEditor`, `LoraEditor`, `PresetEditor`, `ShortcutEditor`). Modal views render inside `ui/Dialog.svelte` and take an `onclose` callback.
 - `*Panel.svelte` is a sidebar or dialog section, `*Field.svelte` a labelled form control, `*Input.svelte` a bare input.
 - `api.ts` holds HTTP requests built on `requestJson`, `store.ts` holds Svelte stores, and `state.ts` holds schemas and pure state transforms.
+- Use `ui/Icon.svelte` for icons. Add new ones from `@lucide/svelte/icons/*`; draw one in `ui/icons/` only when Lucide has no equivalent.
 - Reuse `ui/` components and `theme.css` classes (`primary`, `icon-button`, `with-icon`, `empty-state`, `sr-only`) before adding view-local equivalents.
 
 ## User Data Access

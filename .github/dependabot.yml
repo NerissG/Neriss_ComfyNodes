@@ -7,6 +7,12 @@ updates:
     # Browser/toolchain upgrades must stay aligned with the pinned Nix bundle.
     ignore:
       - dependency-name: "@playwright/test"
+      # Icons release almost daily. Ignoring by update type still allows security updates.
+      - dependency-name: "@lucide/svelte"
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
     groups:
       frontend-tooling:
         patterns: ["*"]
