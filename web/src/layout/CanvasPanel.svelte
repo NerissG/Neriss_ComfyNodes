@@ -76,21 +76,21 @@
         <p class="filename" title={state.reference_image_name}>{state.reference_image_name}</p>
         {#if imageWidth && imageHeight}<p class="subtle">{imageWidth} × {imageHeight}</p>{/if}
       </div>
-      <button type="button" class="quiet danger with-icon" onclick={onclearimage}
-        ><Icon name="trash" size={14} />Remove</button
-      >
+      <button type="button" class="quiet danger with-icon" onclick={onclearimage}>
+        <Icon name="trash" size={14} />Remove
+      </button>
     </div>
   {:else}<p class="subtle">
       Drop, paste or choose an image. The canvas takes its size, or only its ratio when the target is locked.
     </p>{/if}
   <div class="button-row wrap">
-    <label class="file-button with-icon"
-      ><Icon name="upload" size={14} />{state.reference_image_path ? "Replace" : "Choose image"}<input
+    <label class="file-button with-icon">
+      <Icon name="upload" size={14} />{state.reference_image_path ? "Replace" : "Choose image"}<input
         type="file"
         accept="image/*"
         onchange={onloadimage}
-      /></label
-    >
+      />
+    </label>
     <button type="button" class="with-icon" onclick={onpasteimage}><Icon name="clipboard" size={14} />Paste</button>
     {#if state.reference_image_path}<button
         type="button"
@@ -102,12 +102,14 @@
             locked
               ? setAspectRatio(state, imageWidth, imageHeight)
               : matchImageDimensions(state, imageWidth, imageHeight),
-          )}><Icon name="fit" size={14} />{locked ? "Match ratio" : "Match size"}</button
-      >{/if}
+          )}
+      >
+        <Icon name="fit" size={14} />{locked ? "Match ratio" : "Match size"}
+      </button>{/if}
   </div>
   {#if state.reference_image_path}<div class="inline-row">
-      <label class="inline-label" title="Applies to the canvas preview and output image"
-        >Fit<select
+      <label class="inline-label" title="Applies to the canvas preview and output image">
+        Fit<select
           aria-label="Image fitting"
           value={state.reference_image_fit}
           onchange={(event) =>
@@ -118,8 +120,8 @@
         >
           <option value="stretch">Stretch to canvas</option>
           <option value="contain">Fit inside canvas</option>
-        </select></label
-      >
+        </select>
+      </label>
       <label class="check-label"><input type="checkbox" bind:checked={showImage} />Show image</label>
     </div>{/if}
 </section>
@@ -129,22 +131,22 @@
     <button type="button" class="quiet" aria-haspopup="dialog" onclick={openPresetEditor}>Manage presets</button>
   </div>
   <div class="ratio-row">
-    <label title="Your saved Resolution Selector presets"
-      >Aspect ratio<select
+    <label title="Your saved Resolution Selector presets">
+      Aspect ratio<select
         value={currentPreset}
         disabled={loadingPresets || !!presetError}
         onchange={(event) => {
           const preset = presets.find((item) => item.name === event.currentTarget.value);
           if (preset) applyRatio([preset.x, preset.y]);
         }}
-        ><option value="" disabled>{loadingPresets ? "Loading your presets…" : "Custom"}</option
-        >{#each presets as preset (preset.name)}<option value={preset.name}
-            >{preset.name === `${preset.x}:${preset.y}`
-              ? preset.name
-              : `${preset.name} · ${preset.x}:${preset.y}`}</option
-          >{/each}</select
-      ></label
-    >
+      >
+        <option value="" disabled>
+          {loadingPresets ? "Loading your presets…" : "Custom"}
+        </option>{#each presets as preset (preset.name)}<option value={preset.name}>
+            {preset.name === `${preset.x}:${preset.y}` ? preset.name : `${preset.name} · ${preset.x}:${preset.y}`}
+          </option>{/each}
+      </select>
+    </label>
     <button
       type="button"
       class="with-icon"
@@ -152,8 +154,10 @@
       onclick={() => {
         typedRatio = [ratio[1], ratio[0]];
         onchange(swapOrientation(state));
-      }}><Icon name="swap" size={14} />Swap</button
+      }}
     >
+      <Icon name="swap" size={14} />Swap
+    </button>
   </div>
   {#if presetError}<Alert
       message={presetError}
@@ -206,13 +210,17 @@
           type="button"
           class:active={state.size_mode === "megapixels"}
           aria-pressed={state.size_mode === "megapixels"}
-          onclick={() => onchange({ ...state, size_mode: "megapixels" })}>Megapixels</button
-        ><button
+          onclick={() => onchange({ ...state, size_mode: "megapixels" })}
+        >
+          Megapixels
+        </button><button
           type="button"
           class:active={state.size_mode === "squared"}
           aria-pressed={state.size_mode === "squared"}
-          onclick={() => onchange({ ...state, size_mode: "squared" })}>Squared</button
+          onclick={() => onchange({ ...state, size_mode: "squared" })}
         >
+          Squared
+        </button>
       </div>
     </div>
     {#if state.size_mode === "squared"}<NumberField
@@ -236,8 +244,10 @@
       aria-pressed={locked}
       aria-label="Lock target"
       title="Keep this target when loading images or changing the ratio"
-      onclick={() => onchange({ ...state, target_locked: !locked })}><Icon name={locked ? "lock" : "unlock"} /></button
+      onclick={() => onchange({ ...state, target_locked: !locked })}
     >
+      <Icon name={locked ? "lock" : "unlock"} />
+    </button>
   </div>
   <label class="check-label"><input type="checkbox" bind:checked={showGrid} />Show canvas grid</label>
 </section>

@@ -62,8 +62,10 @@
       aria-label="Decrease seed"
       title="−1"
       disabled={$control.seed <= 0}
-      onclick={() => step(-1)}><Icon name="minus" size={14} /></button
-    ><input
+      onclick={() => step(-1)}
+    >
+      <Icon name="minus" size={14} />
+    </button><input
       type="text"
       inputmode="numeric"
       autocomplete="off"
@@ -80,8 +82,10 @@
       aria-label="Increase seed"
       title="+1"
       disabled={$control.seed >= MAX_SEED}
-      onclick={() => step(1)}><Icon name="plus" size={14} /></button
+      onclick={() => step(1)}
     >
+      <Icon name="plus" size={14} />
+    </button>
   </div>
   <div class="neriss-seed-tools">
     <ToggleGroup label="Seed mode" items={modes} value={$control.mode} fill onselect={control.setMode} />
@@ -90,11 +94,13 @@
       class="neriss-seed-new with-icon"
       aria-label="New fixed seed"
       title="Roll a new seed and keep it"
-      onclick={() => control.use(rollSeed())}><Icon name="dice" size={14} />New</button
+      onclick={() => control.use(rollSeed())}
     >
-    <button type="button" class="icon-button" aria-label="Copy seed" title="Copy seed" onclick={copySeed}
-      ><Icon name={copy === "done" ? "check" : "copy"} /></button
-    >
+      <Icon name="dice" size={14} />New
+    </button>
+    <button type="button" class="icon-button" aria-label="Copy seed" title="Copy seed" onclick={copySeed}>
+      <Icon name={copy === "done" ? "check" : "copy"} />
+    </button>
     <button
       bind:this={historyButton}
       type="button"
@@ -104,8 +110,9 @@
       aria-haspopup="dialog"
       aria-expanded={historyOpen}
       onclick={(event) => toggleSeedHistory({ anchor: event.currentTarget, onuse: control.use })}
-      ><Icon name="history" /></button
     >
+      <Icon name="history" />
+    </button>
   </div>
   <div class="neriss-seed-status" role="status">
     {#if invalid}<span class="danger">Whole number up to {MAX_SEED}</span>
@@ -113,9 +120,9 @@
     {:else if copy === "failed"}<span class="danger">Could not copy</span>
     {:else if restorable && $control.lastRun !== null}
       {@const lastRun = $control.lastRun}
-      <button type="button" class="quiet" title="Use the seed of the last run" onclick={() => control.use(lastRun)}
-        ><Icon name="reset" size={11} />Last run <span class="digits">{lastRun}</span></button
-      >
+      <button type="button" class="quiet" title="Use the seed of the last run" onclick={() => control.use(lastRun)}>
+        <Icon name="reset" size={11} />Last run <span class="digits">{lastRun}</span>
+      </button>
     {:else if $control.mode === "random"}New seed on every run
     {:else}Same seed on every run{/if}
   </div>

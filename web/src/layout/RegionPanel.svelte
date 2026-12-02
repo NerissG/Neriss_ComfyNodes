@@ -215,30 +215,37 @@
         title="Invert selection"
         onclick={() =>
           (checkedIds = state.elements.filter((region) => !checkedIds.includes(region.id)).map((region) => region.id))}
-        ><Icon name="invert-selection" /></button
-      ><button
+      >
+        <Icon name="invert-selection" />
+      </button><button
         type="button"
         class="quiet region-icon"
         disabled={!checkedIds.length}
         aria-label={`Duplicate selected (${checkedIds.length})`}
         title="Duplicate selected regions"
-        onclick={() => onduplicate(checkedIds)}><Icon name="copy" /></button
-      >{/if}
+        onclick={() => onduplicate(checkedIds)}
+      >
+        <Icon name="copy" />
+      </button>{/if}
     <button
       type="button"
       class="quiet region-icon"
       aria-label="Add region"
       title="Add region"
-      onclick={() => addRegion(null)}><Icon name="plus" /></button
+      onclick={() => addRegion(null)}
     >
+      <Icon name="plus" />
+    </button>
     {#if state.elements.length}<button
         type="button"
         class="quiet region-icon region-delete"
         disabled={!checkedIds.length}
         aria-label={`Delete selected (${checkedIds.length})`}
         title="Delete selected regions and their children"
-        onclick={() => onremove(checkedIds)}><Icon name="trash" /></button
-      >{/if}
+        onclick={() => onremove(checkedIds)}
+      >
+        <Icon name="trash" />
+      </button>{/if}
   </div>
   <div class="region-list" bind:this={list} style={`--drop-indent: ${Math.min(dropTarget?.depth ?? 0, 6) * indent}px`}>
     <div
@@ -286,8 +293,10 @@
             ondragend={() => {
               draggingId = null;
               dropTarget = null;
-            }}>⠿</button
+            }}
           >
+            ⠿
+          </button>
           <input
             type="checkbox"
             aria-label={`Select region ${index + 1} for bulk actions`}
@@ -326,8 +335,10 @@
             class="quiet region-icon region-delete"
             aria-label={`Delete region ${index + 1}`}
             title="Delete region and its children"
-            onclick={() => onremove([region.id])}><Icon name="close" size={14} /></button
+            onclick={() => onremove([region.id])}
           >
+            <Icon name="close" size={14} />
+          </button>
         </div>
       </div>
     {/each}
@@ -352,31 +363,37 @@
           <h2 title={regionTitle(region, state.elements.indexOf(region))}>
             {regionTitle(region, state.elements.indexOf(region))}
           </h2>
-          <button type="button" class="quiet with-icon" onclick={() => onredraw(region.id)}
-            ><Icon name="pencil" size={14} />{region.bbox ? "Redraw" : "Draw box"}</button
-          >
+          <button type="button" class="quiet with-icon" onclick={() => onredraw(region.id)}>
+            <Icon name="pencil" size={14} />{region.bbox ? "Redraw" : "Draw box"}
+          </button>
           <button
             type="button"
             class="quiet with-icon"
             title="Duplicate region and its children"
-            onclick={() => onduplicate([region.id])}><Icon name="copy" size={14} />Duplicate</button
+            onclick={() => onduplicate([region.id])}
           >
+            <Icon name="copy" size={14} />Duplicate
+          </button>
           <button
             type="button"
             class="quiet region-reorder"
             disabled={siblingIndex === 0}
             onclick={() => onchange(moveRegion(state, region.id, region.parent_id ?? null, siblingIndex - 1))}
             title="Move region up"
-            aria-label="Move region up"><Icon name="arrow-up" size={14} /></button
+            aria-label="Move region up"
           >
+            <Icon name="arrow-up" size={14} />
+          </button>
           <button
             type="button"
             class="quiet region-reorder"
             disabled={siblingIndex === siblings.length - 1}
             onclick={() => onchange(moveRegion(state, region.id, region.parent_id ?? null, siblingIndex + 2))}
             title="Move region down"
-            aria-label="Move region down"><Icon name="arrow-down" size={14} /></button
+            aria-label="Move region down"
           >
+            <Icon name="arrow-down" size={14} />
+          </button>
         </div>
         <div class="region-metadata">
           <div class="region-type-row" role="group" aria-label="Type">
@@ -395,19 +412,20 @@
                     model === "moss"
                       ? updateLabel(option.value)
                       : update({ type: option.value === "text" ? "text" : "obj" })}
-                  >{#if icon}<Icon name={icon} size={13} />{/if}{option.label}</button
                 >
+                  {#if icon}<Icon name={icon} size={13} />{/if}{option.label}
+                </button>
               {/each}
             </div>
           </div>
-          <label class="region-parent"
-            >Parent
+          <label class="region-parent">
+            Parent
             <select value={region.parent_id ?? ""} onchange={(event) => setParent(event.currentTarget.value || null)}>
               <option value="">None (root)</option>
               {#each outline.filter( (entry) => canParentRegion(state.elements, region.id, entry.region.id) ) as entry (entry.region.id)}
-                <option value={entry.region.id}
-                  >{"· ".repeat(entry.depth)}{regionTitle(entry.region, state.elements.indexOf(entry.region))}</option
-                >
+                <option value={entry.region.id}>
+                  {"· ".repeat(entry.depth)}{regionTitle(entry.region, state.elements.indexOf(entry.region))}
+                </option>
               {/each}
             </select>
           </label>
@@ -456,12 +474,12 @@
             No box yet. Draw this region on the canvas to set its position and size.
           </p>{/if}
         {#if model === "moss"}<details>
-            <summary>Custom type</summary><label class="detail-content"
-              >Label<input
+            <summary>Custom type</summary><label class="detail-content">
+              Label<input
                 value={region.label ?? (region.type === "text" ? "text" : "object")}
                 onchange={(event) => updateLabel(event.currentTarget.value)}
-              /></label
-            >
+              />
+            </label>
           </details>{/if}
       </div>
     {/key}

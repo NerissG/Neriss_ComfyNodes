@@ -181,8 +181,10 @@
         type="button"
         class="swatch-add"
         aria-label={`Add ${label.toLowerCase()} color`}
-        onclick={() => add($colorLibrary.recent[0] ?? defaultColor)}>+</button
+        onclick={() => add($colorLibrary.recent[0] ?? defaultColor)}
       >
+        +
+      </button>
     {/if}
   </div>
   {#if active !== null && current}
@@ -230,8 +232,10 @@
             class="quiet icon-button"
             aria-label="Pick color from screen"
             title="Pick color from screen"
-            onclick={pickFromScreen}><Icon name="eyedropper" size={15} /></button
-          >{/if}
+            onclick={pickFromScreen}
+          >
+            <Icon name="eyedropper" size={15} />
+          </button>{/if}
       </div>
       <div class="picker-row">
         <input
@@ -267,8 +271,10 @@
           aria-pressed={favorite}
           aria-label={favorite ? "Remove from favorites" : "Add to favorites"}
           title={favorite ? "Remove from favorites" : "Add to favorites"}
-          onclick={() => current && toggleFavorite(current)}><Icon name="star" size={15} /></button
+          onclick={() => current && toggleFavorite(current)}
         >
+          <Icon name="star" size={15} />
+        </button>
         <button type="button" class="quiet danger" onclick={() => active !== null && remove(active)}>Remove</button>
       </div>
       {#if $colorLibrary.favorites.length}

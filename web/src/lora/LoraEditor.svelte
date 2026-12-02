@@ -294,8 +294,10 @@
     aria-label={`Inherit ${name}`}
     title="Inherit parent multiplier"
     disabled={disabled || !Object.hasOwn(strengths.overrides, name)}
-    onclick={() => change(name, null)}>↺</button
+    onclick={() => change(name, null)}
   >
+    ↺
+  </button>
 {/snippet}
 
 <Dialog label="LoRA block strength editor" width={1240} align="top" {onclose} onkeydown={keydown}>
@@ -326,21 +328,25 @@
           />
         </div>{/if}
       <div class="actions">
-        {#if overrideCount}<span class="dirty" role="status"
-            >{overrideCount} override{overrideCount === 1 ? "" : "s"}</span
-          >{/if}
+        {#if overrideCount}<span class="dirty" role="status">
+            {overrideCount} override{overrideCount === 1 ? "" : "s"}
+          </span>{/if}
         <button
           type="button"
           disabled={!canUseStrengths || exporting}
           aria-busy={exporting}
           title="Download a LoRA with the current strengths baked in"
-          onclick={() => void downloadLora()}>{exporting ? "Exporting…" : "Export LoRA"}</button
+          onclick={() => void downloadLora()}
         >
+          {exporting ? "Exporting…" : "Export LoRA"}
+        </button>
         <button type="button" class="quiet" onclick={onclose}>Cancel</button><button
           type="submit"
           class="primary"
-          disabled={!canUseStrengths}>Apply strengths</button
+          disabled={!canUseStrengths}
         >
+          Apply strengths
+        </button>
       </div>
     </header>
     <div class="toolbar">
@@ -364,8 +370,10 @@
         class="changed-filter"
         aria-label="Changed"
         aria-pressed={changedOnly}
-        onclick={() => (changedOnly = !changedOnly)}>Changed <small>{changedCount}</small></button
+        onclick={() => (changedOnly = !changedOnly)}
       >
+        Changed <small>{changedCount}</small>
+      </button>
       <div class="history">
         <button
           type="button"
@@ -373,28 +381,36 @@
           aria-label="Undo"
           title="Undo (Ctrl+Z)"
           disabled={disabled || !history.past.length}
-          onclick={() => (history = undoHistory(history))}>↶</button
-        ><button
+          onclick={() => (history = undoHistory(history))}
+        >
+          ↶
+        </button><button
           type="button"
           class="quiet"
           aria-label="Redo"
           title="Redo (Ctrl+Shift+Z)"
           disabled={disabled || !history.future.length}
-          onclick={() => (history = redoHistory(history))}>↷</button
-        ><button
+          onclick={() => (history = redoHistory(history))}
+        >
+          ↷
+        </button><button
           type="button"
           class="quiet"
           aria-label="Copy strength JSON"
           title="Copy strengths as JSON"
           disabled={Boolean(stateError)}
-          onclick={() => void copyJson()}><Icon name="copy" size={14} /></button
-        ><button
+          onclick={() => void copyJson()}
+        >
+          <Icon name="copy" size={14} />
+        </button><button
           type="button"
           class="quiet"
           aria-label="Paste strength JSON"
           title="Replace overrides with JSON from the clipboard"
-          onclick={() => void pasteJson()}><Icon name="paste" size={14} /></button
+          onclick={() => void pasteJson()}
         >
+          <Icon name="paste" size={14} />
+        </button>
         {#if copied}<span class="copied" role="status">Copied</span>{/if}
       </div>
     </div>
@@ -420,8 +436,10 @@
               onclick={() =>
                 update(
                   Object.fromEntries(Object.entries(strengths.overrides).filter(([name]) => validNames.has(name))),
-                )}>Remove unmatched overrides</button
+                )}
             >
+              Remove unmatched overrides
+            </button>
           </details>{/if}
       </div>
     {/if}
@@ -481,8 +499,10 @@
               type="button"
               class="icon-button close"
               aria-label="Close block details"
-              onclick={() => (inspecting = null)}><Icon name="close" size={14} /></button
+              onclick={() => (inspecting = null)}
             >
+              <Icon name="close" size={14} />
+            </button>
           </div>
           {#if inspected.controls.length}
             <div class="module-grid">
@@ -496,8 +516,10 @@
                     type="button"
                     class="module-name"
                     title={`${control.name}\nShow ${control.label} across ${family.label}`}
-                    onclick={() => setLens(family.name, control.label)}>{control.label}</button
+                    onclick={() => setLens(family.name, control.label)}
                   >
+                    {control.label}
+                  </button>
                   <NumberField
                     compact
                     label={`Multiplier ${control.name}`}
@@ -515,15 +537,15 @@
       {/if}
     </div>
     <footer>
-      <label class="select-visible"
-        ><input
+      <label class="select-visible">
+        <input
           type="checkbox"
           aria-label="Select visible blocks"
           checked={allSelected}
           disabled={disabled || !visibleTargets.length}
           onchange={selectVisible}
-        />{selected.size ? `${selected.size} selected` : "Select all visible"}</label
-      >
+        />{selected.size ? `${selected.size} selected` : "Select all visible"}
+      </label>
       {#if selected.size}<button type="button" class="quiet" onclick={() => selected.clear()}>Clear</button>{/if}
       <div class="bulk-actions">
         <NumberField
@@ -537,22 +559,28 @@
           type="button"
           title="Set the selected bars and every module inside them"
           disabled={disabled || !selected.size}
-          onclick={() => update(setBlockMultipliers(strengths.overrides, selected, bulkValue))}>Set selected</button
-        ><button
+          onclick={() => update(setBlockMultipliers(strengths.overrides, selected, bulkValue))}
+        >
+          Set selected
+        </button><button
           type="button"
           class="quiet"
           title="Remove overrides for the selected bars and their modules"
           disabled={disabled || !selected.size}
-          onclick={() => update(clearOverrides(strengths.overrides, selected))}>Reset selected</button
+          onclick={() => update(clearOverrides(strengths.overrides, selected))}
         >
+          Reset selected
+        </button>
       </div>
       {#if !disabled}<button
           type="button"
           class="quiet reset-all"
           aria-label="Reset overrides"
           title="Reset all overrides"
-          onclick={reset}>Reset all</button
-        >{/if}
+          onclick={reset}
+        >
+          Reset all
+        </button>{/if}
     </footer>
   </form>
 </Dialog>

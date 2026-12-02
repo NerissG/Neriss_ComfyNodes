@@ -343,12 +343,13 @@
               cancelInteraction();
               tool = item.id;
             }}
-            ><Icon name={item.icon} size={17} /><span class="tool-tip"
-              >{item.label}{#if shortcutLabel(item.command, shortcuts)}<kbd
-                  >{shortcutLabel(item.command, shortcuts)}</kbd
-                >{/if}{#if item.hint}<small>{item.hint}</small>{/if}</span
-            ></button
           >
+            <Icon name={item.icon} size={17} /><span class="tool-tip">
+              {item.label}{#if shortcutLabel(item.command, shortcuts)}<kbd>
+                  {shortcutLabel(item.command, shortcuts)}
+                </kbd>{/if}{#if item.hint}<small>{item.hint}</small>{/if}
+            </span>
+          </button>
         {/each}
       </div>
       <div class="tool-group">
@@ -358,22 +359,22 @@
           onclick={onundo}
           aria-label="Undo"
           aria-keyshortcuts={shortcutLabel("history.undo", shortcuts, true) || undefined}
-          ><Icon name="undo" size={17} /><span class="tool-tip"
-            >Undo{#if shortcutLabel("history.undo", shortcuts)}<kbd>{shortcutLabel("history.undo", shortcuts)}</kbd
-              >{/if}</span
-          ></button
         >
+          <Icon name="undo" size={17} /><span class="tool-tip">
+            Undo{#if shortcutLabel("history.undo", shortcuts)}<kbd>{shortcutLabel("history.undo", shortcuts)}</kbd>{/if}
+          </span>
+        </button>
         <button
           type="button"
           disabled={!canRedo}
           onclick={onredo}
           aria-label="Redo"
           aria-keyshortcuts={shortcutLabel("history.redo", shortcuts, true) || undefined}
-          ><Icon name="redo" size={17} /><span class="tool-tip"
-            >Redo{#if shortcutLabel("history.redo", shortcuts)}<kbd>{shortcutLabel("history.redo", shortcuts)}</kbd
-              >{/if}</span
-          ></button
         >
+          <Icon name="redo" size={17} /><span class="tool-tip">
+            Redo{#if shortcutLabel("history.redo", shortcuts)}<kbd>{shortcutLabel("history.redo", shortcuts)}</kbd>{/if}
+          </span>
+        </button>
       </div>
       <div class="tool-group">
         <button
@@ -383,34 +384,37 @@
           aria-label="Focus"
           aria-keyshortcuts={shortcutLabel("view.focus", shortcuts, true) || undefined}
           onclick={() => (focused = !focused)}
-          ><Icon name="focus" size={17} /><span class="tool-tip"
-            >Show only the selected region{#if shortcutLabel("view.focus", shortcuts)}<kbd
-                >{shortcutLabel("view.focus", shortcuts)}</kbd
-              >{/if}</span
-          ></button
         >
+          <Icon name="focus" size={17} /><span class="tool-tip">
+            Show only the selected region{#if shortcutLabel("view.focus", shortcuts)}<kbd>
+                {shortcutLabel("view.focus", shortcuts)}
+              </kbd>{/if}
+          </span>
+        </button>
         <button
           type="button"
           class:active={!overlays}
           aria-pressed={!overlays}
           aria-label={overlays ? "Hide boxes" : "Show boxes"}
           onclick={() => (overlays = !overlays)}
-          ><Icon name={overlays ? "show" : "hide"} size={17} /><span class="tool-tip"
-            >{overlays ? "Hide boxes" : "Show boxes"}</span
-          ></button
         >
+          <Icon name={overlays ? "show" : "hide"} size={17} /><span class="tool-tip">
+            {overlays ? "Hide boxes" : "Show boxes"}
+          </span>
+        </button>
         <button
           type="button"
           aria-label={sidebarOpen ? "Hide panel" : "Edit panel"}
           aria-expanded={sidebarOpen}
           aria-keyshortcuts={shortcutLabel("view.toggleSidebar", shortcuts, true) || undefined}
           onclick={() => (sidebarOpen = !sidebarOpen)}
-          ><Icon name="panel" size={17} /><span class="tool-tip"
-            >{sidebarOpen ? "Hide panel" : "Edit panel"}{#if shortcutLabel("view.toggleSidebar", shortcuts)}<kbd
-                >{shortcutLabel("view.toggleSidebar", shortcuts)}</kbd
-              >{/if}</span
-          ></button
         >
+          <Icon name="panel" size={17} /><span class="tool-tip">
+            {sidebarOpen ? "Hide panel" : "Edit panel"}{#if shortcutLabel("view.toggleSidebar", shortcuts)}<kbd>
+                {shortcutLabel("view.toggleSidebar", shortcuts)}
+              </kbd>{/if}
+          </span>
+        </button>
       </div>
       <div class="tool-group">
         <div
@@ -446,20 +450,22 @@
                 await tick();
                 fileMenuAnchor.querySelector<HTMLButtonElement>(".file-menu button")?.focus();
               }
-            }}><Icon name="file" size={17} /></button
+            }}
           >
+            <Icon name="file" size={17} />
+          </button>
           {#if showMenu}
             <div id="neriss-editor-file-menu" class="file-menu" role="group" aria-label="Import and export actions">
               <slot name="file-menu" />
             </div>
           {/if}
         </div>
-        <button type="button" aria-label="Editor settings" onclick={onsettings}
-          ><Icon name="settings" size={17} /><span class="tool-tip">Editor settings</span></button
-        >
-        <button type="button" aria-label="Close editor" onclick={onclose}
-          ><Icon name="close" size={17} /><span class="tool-tip">Close<kbd>Esc</kbd></span></button
-        >
+        <button type="button" aria-label="Editor settings" onclick={onsettings}>
+          <Icon name="settings" size={17} /><span class="tool-tip">Editor settings</span>
+        </button>
+        <button type="button" aria-label="Close editor" onclick={onclose}>
+          <Icon name="close" size={17} /><span class="tool-tip">Close<kbd>Esc</kbd></span>
+        </button>
       </div>
     </div>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex a11y_no_noninteractive_element_interactions (This application surface implements keyboard selection, nudging, and panning.) -->
@@ -486,11 +492,11 @@
       }}
       onblur={() => (spaceHeld = false)}
     >
-      <defs
-        ><pattern id="neriss-layout-grid" width="40" height="40" patternUnits="userSpaceOnUse"
-          ><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="1" /></pattern
-        ></defs
-      >
+      <defs>
+        <pattern id="neriss-layout-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="1" />
+        </pattern>
+      </defs>
       <g transform={`matrix(${zoom} 0 0 ${zoom} ${pan.x} ${pan.y})`}>
         <rect class="canvas-frame" x={frame.x} y={frame.y} width={frame.width} height={frame.height} />
         {#if state.reference_image_path && showImage}<image
@@ -604,8 +610,10 @@
           onclick={() => {
             cancelInteraction();
             tool = "select";
-          }}>Cancel · Esc</button
+          }}
         >
+          Cancel · Esc
+        </button>
       </div>{/if}
     {#if dragImage}<div class="drop-notice">Drop to use as reference image</div>{/if}
     <div class="zoom-controls">
@@ -616,23 +624,29 @@
         type="button"
         onclick={fitCanvas}
         aria-keyshortcuts={shortcutLabel("view.fitCanvas", shortcuts, true) || undefined}
-        title={shortcutLabel("view.fitCanvas", shortcuts)}>Fit</button
+        title={shortcutLabel("view.fitCanvas", shortcuts)}
       >
+        Fit
+      </button>
       <button
         type="button"
         disabled={!selected?.bbox}
         onclick={zoomToSelection}
         aria-keyshortcuts={shortcutLabel("view.zoomSelection", shortcuts, true) || undefined}
-        title={shortcutLabel("view.zoomSelection", shortcuts)}>To selection</button
+        title={shortcutLabel("view.zoomSelection", shortcuts)}
       >
+        To selection
+      </button>
     </div>
     {#if statusMessage}<div class="status-message" class:error={statusError} role={statusError ? "alert" : "status"}>
         <span>{statusMessage}</span><button
           type="button"
           class="quiet"
           aria-label="Dismiss notification"
-          onclick={ondismissstatus}>×</button
+          onclick={ondismissstatus}
         >
+          ×
+        </button>
       </div>{/if}
   </div>
 </main>

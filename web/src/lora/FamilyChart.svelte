@@ -172,11 +172,11 @@
       >
         <option value="">Whole blocks</option>
         {#each modules as module (module.label)}
-          <option value={module.label}
-            >{module.count < family.blocks.length
+          <option value={module.label}>
+            {module.count < family.blocks.length
               ? `${module.label} (${module.count}/${family.blocks.length})`
-              : module.label}</option
-          >
+              : module.label}
+          </option>
         {/each}
       </select>
     {/if}
@@ -209,8 +209,10 @@
       aria-label={`Reset ${family.label}`}
       title={lens ? `Remove ${lens} overrides in ${family.label}` : `Remove all overrides in ${family.label}`}
       disabled={disabled || !resettable}
-      onclick={() => onreset(names)}>Reset</button
+      onclick={() => onreset(names)}
     >
+      Reset
+    </button>
   </div>
   <div class="chart">
     <div class="axis" aria-hidden="true">
@@ -261,9 +263,9 @@
     </div>
     <div class="labels" style:--columns={targets.length} aria-hidden="true">
       {#each targets as target, index (target.name)}
-        <span class:changed={changed(target)} class:dim={!matching.has(target.block.name)}
-          >{index % labelStep === 0 ? target.block.short : ""}</span
-        >
+        <span class:changed={changed(target)} class:dim={!matching.has(target.block.name)}>
+          {index % labelStep === 0 ? target.block.short : ""}
+        </span>
       {/each}
     </div>
   </div>

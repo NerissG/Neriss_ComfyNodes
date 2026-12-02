@@ -28,8 +28,8 @@
 </section>
 <section>
   <h2>Style</h2>
-  <label
-    >Mode
+  <label>
+    Mode
     <select
       value={state.style_description.mode}
       onchange={(event) => updateStyle({ mode: event.currentTarget.value === "photo" ? "photo" : "art" })}
@@ -37,38 +37,38 @@
       <option value="art">Art style</option><option value="photo">Photo</option>
     </select>
   </label>
-  <label
-    >Aesthetics <input
+  <label>
+    Aesthetics <input
       value={state.style_description.aesthetics}
       oninput={(event) => updateStyle({ aesthetics: event.currentTarget.value })}
-    /></label
-  >
-  <label
-    >Lighting <input
+    />
+  </label>
+  <label>
+    Lighting <input
       value={state.style_description.lighting}
       oninput={(event) => updateStyle({ lighting: event.currentTarget.value })}
-    /></label
-  >
-  <label
-    >Medium <input
+    />
+  </label>
+  <label>
+    Medium <input
       value={state.style_description.medium}
       oninput={(event) => updateStyle({ medium: event.currentTarget.value })}
-    /></label
-  >
+    />
+  </label>
   {#if state.style_description.mode === "photo"}
-    <label
-      >Photo <input
+    <label>
+      Photo <input
         value={state.style_description.photo}
         oninput={(event) => updateStyle({ photo: event.currentTarget.value })}
-      /></label
-    >
+      />
+    </label>
   {:else}
-    <label
-      >Art style <input
+    <label>
+      Art style <input
         value={state.style_description.art_style}
         oninput={(event) => updateStyle({ art_style: event.currentTarget.value })}
-      /></label
-    >
+      />
+    </label>
   {/if}
   <PaletteField
     label="Style palette"

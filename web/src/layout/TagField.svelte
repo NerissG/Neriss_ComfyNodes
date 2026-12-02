@@ -99,8 +99,8 @@
       add();
     }}
   >
-    <label
-      >Tags<input
+    <label>
+      Tags<input
         aria-label="Add a tag"
         placeholder="Add a tag…"
         bind:value={draft}
@@ -110,8 +110,8 @@
             draft = "";
           }
         }}
-      /></label
-    >
+      />
+    </label>
     <button type="submit" disabled={!draft.trim()}>Add tag</button>
   </form>
   {#if tags.length}<ul bind:this={list} aria-label="Saved tags">
@@ -175,16 +175,20 @@
                 event.preventDefault();
                 event.stopPropagation();
                 void move(index, index + (event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1));
-              }}><span aria-hidden="true">⠿</span><span>{tag}</span></button
-            >{/if}<button
+              }}
+            >
+              <span aria-hidden="true">⠿</span><span>{tag}</span>
+            </button>{/if}<button
             type="button"
             class="quiet"
             aria-label={`Remove tag ${tag}`}
             onclick={() => {
               clearEdit();
               onchange(tags.filter((_, position) => position !== index));
-            }}>×</button
+            }}
           >
+            ×
+          </button>
         </li>{/each}
     </ul>{/if}
   {#if editError}<p class="field-error" role="alert">{editError}</p>{/if}

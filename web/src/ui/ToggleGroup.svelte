@@ -33,9 +33,10 @@
       title={item.title}
       {disabled}
       onclick={() => onselect(item.id)}
-      >{item.label}{#if item.count !== undefined}
-        <small>{item.count}</small>{/if}</button
     >
+      {item.label}{#if item.count !== undefined}
+        <small>{item.count}</small>{/if}
+    </button>
   {/each}
 </div>
 

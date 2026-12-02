@@ -8,8 +8,9 @@
 </script>
 
 <p class="alert" role="alert">
-  {message}{#if action}<button type="button" disabled={action.disabled} onclick={action.onclick}>{action.label}</button
-    >{/if}
+  {message}{#if action}<button type="button" disabled={action.disabled} onclick={action.onclick}>
+      {action.label}
+    </button>{/if}
 </p>
 
 <style>
