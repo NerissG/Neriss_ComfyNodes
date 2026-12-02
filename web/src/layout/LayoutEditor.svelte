@@ -516,9 +516,9 @@
         <p>The original state is unchanged. Download it for recovery, or explicitly replace it with an empty layout.</p>
         <div class="button-row wrap">
           <button type="button" onclick={downloadInvalidState}>Download original state</button>
-          <button type="button" class="danger" onclick={resetInvalidState}
-            >{confirmReset ? "Confirm replacement with empty layout" : "Reset layout…"}</button
-          >
+          <button type="button" class="danger" onclick={resetInvalidState}>
+            {confirmReset ? "Confirm replacement with empty layout" : "Reset layout…"}
+          </button>
           <button type="button" onclick={closeEditor}>Close without changes</button>
         </div>
       </section>
@@ -556,26 +556,34 @@
           onerror={(message) => setError(editorErrors.runtime(message))}
         >
           <svelte:fragment slot="file-menu">
-            <button type="button" title="Import JSON from clipboard" onclick={() => importClipboard()}
-              ><Icon name="paste" />Paste JSON</button
-            >
+            <button type="button" title="Import JSON from clipboard" onclick={() => importClipboard()}>
+              <Icon name="paste" />Paste JSON
+            </button>
             {#if model === "ideogram"}<button
                 type="button"
                 title="Import composition from clipboard"
-                onclick={() => importClipboard("composition")}><Icon name="layout" />Paste layout</button
-              ><button type="button" title="Import style from clipboard" onclick={() => importClipboard("style")}
-                ><Icon name="palette" />Paste style</button
-              >{/if}
-            <button type="button" title="Copy prompt JSON" onclick={exportClipboard}
-              ><Icon name="copy" />Copy JSON</button
-            >
+                onclick={() => importClipboard("composition")}
+              >
+                <Icon name="layout" />Paste layout
+              </button><button
+                type="button"
+                title="Import style from clipboard"
+                onclick={() => importClipboard("style")}
+              >
+                <Icon name="palette" />Paste style
+              </button>{/if}
+            <button type="button" title="Copy prompt JSON" onclick={exportClipboard}>
+              <Icon name="copy" />Copy JSON
+            </button>
             <button
               type="button"
               onclick={() => {
                 showJson = true;
                 showMenu = false;
-              }}><Icon name="search" />Preview</button
+              }}
             >
+              <Icon name="search" />Preview
+            </button>
           </svelte:fragment>
         </LayoutCanvas>
       {/key}
@@ -689,8 +697,10 @@
             <div class="button-row">
               <button type="button" onclick={exportClipboard}>Copy JSON</button><button
                 type="button"
-                onclick={() => (showJson = false)}>Close preview</button
+                onclick={() => (showJson = false)}
               >
+                Close preview
+              </button>
             </div>
           </div>
           {#if jsonPreview.isOk()}<pre>{jsonPreview.value}</pre>{:else}<Alert

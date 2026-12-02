@@ -114,34 +114,40 @@
       aria-label="Export history"
       title="Export as .txt"
       disabled={!$seedHistory.length}
-      onclick={exportSeeds}><Icon name="download" size={14} /></button
+      onclick={exportSeeds}
     >
+      <Icon name="download" size={14} />
+    </button>
     <button
       type="button"
       class="icon-button"
       aria-label="Clear history"
       title="Clear history"
       disabled={!$seedHistory.length}
-      onclick={clear}><Icon name="trash" size={14} /></button
+      onclick={clear}
     >
+      <Icon name="trash" size={14} />
+    </button>
   </header>
   {#if copyError}<p class="copy-error danger" role="alert">{copyError}</p>{/if}
   {#if $seedHistory.length}
     <ul>
       {#each $seedHistory as entry (entry.seed)}
         <li>
-          <button type="button" class="seed" title="Use this seed" onclick={() => use(entry.seed)}
-            ><span class="digits">{entry.seed}</span><time datetime={new Date(entry.at).toISOString()}
-              >{formatTime(entry.at)}</time
-            ></button
-          >
+          <button type="button" class="seed" title="Use this seed" onclick={() => use(entry.seed)}>
+            <span class="digits">{entry.seed}</span><time datetime={new Date(entry.at).toISOString()}>
+              {formatTime(entry.at)}
+            </time>
+          </button>
           <button
             type="button"
             class="icon-button"
             aria-label={`Copy ${entry.seed}`}
             title="Copy"
-            onclick={() => copy(entry.seed)}><Icon name={copied === entry.seed ? "check" : "copy"} size={14} /></button
+            onclick={() => copy(entry.seed)}
           >
+            <Icon name={copied === entry.seed ? "check" : "copy"} size={14} />
+          </button>
         </li>
       {/each}
     </ul>
@@ -153,8 +159,10 @@
         onclick={() => {
           seedHistory.save(cleared);
           cleared = [];
-        }}>Undo</button
+        }}
       >
+        Undo
+      </button>
     </div>
   {:else}<p class="empty-state">Seeds you run appear here.</p>{/if}
 </div>

@@ -255,13 +255,13 @@
   <fieldset class="preset-parts">
     <legend>{legend}</legend>
     {#each choices as option (option.part)}
-      <label class="check-label"
-        ><input
+      <label class="check-label">
+        <input
           type="checkbox"
           checked={!skipped.includes(option.part)}
           onchange={() => onpick(toggled(skipped, option.part))}
-        />{option.label}</label
-      >
+        />{option.label}
+      </label>
     {/each}
   </fieldset>
 {/snippet}
@@ -269,14 +269,14 @@
 <section>
   <h2>Save preset</h2>
   <form onsubmit={save}>
-    <label
-      >Name <input
+    <label>
+      Name <input
         bind:value={name}
         placeholder="Preset name"
         oninput={() => (overwriteName = null)}
         disabled={!library.loaded}
-      /></label
-    >
+      />
+    </label>
     {@render partPicker("Parts to save", options, saveSkipped, (skipped) => (saveSkipped = skipped))}
     {#if overwriteName}
       <p class="subtle" role="status">Replace the saved preset “{overwriteName}”?</p>
@@ -299,16 +299,20 @@
         aria-label="Copy all presets"
         title="Copy all presets as JSON"
         disabled={!presets.length}
-        onclick={() => copy(presets, "Copied all presets.")}><Icon name="copy" size={15} /></button
+        onclick={() => copy(presets, "Copied all presets.")}
       >
+        <Icon name="copy" size={15} />
+      </button>
       <button
         type="button"
         class="icon-button"
         aria-label="Paste presets"
         title="Add presets from JSON in the clipboard"
         disabled={!ready}
-        onclick={paste}><Icon name="paste" size={15} /></button
+        onclick={paste}
       >
+        <Icon name="paste" size={15} />
+      </button>
     </div>
   </div>
   {#if library.error && library.presets.length}<Alert
@@ -369,8 +373,10 @@
                     event.preventDefault();
                     const index = presets.indexOf(preset);
                     void move(index, index + (event.key === "ArrowUp" ? -1 : 1));
-                  }}>⠿</button
-                >{/if}
+                  }}
+                >
+                  ⠿
+                </button>{/if}
               <div class="preset-name">
                 <strong>{preset.name}</strong>
                 <small>{presetSummary(model, preset.parts)}</small>
@@ -380,15 +386,19 @@
                 aria-expanded={open === "apply"}
                 disabled={!usable.length}
                 title={usable.length ? undefined : "This preset has no parts for this editor"}
-                onclick={() => expand(preset, "apply")}>Apply…</button
+                onclick={() => expand(preset, "apply")}
               >
+                Apply…
+              </button>
               <button
                 type="button"
                 class="icon-button"
                 aria-label={`More actions for ${preset.name}`}
                 aria-expanded={open === "actions"}
-                onclick={() => expand(preset, "actions")}><Icon name="more" size={15} /></button
+                onclick={() => expand(preset, "actions")}
               >
+                <Icon name="more" size={15} />
+              </button>
             </div>
             {#if open === "apply"}
               <form
@@ -412,24 +422,26 @@
                   <button
                     type="submit"
                     class="primary"
-                    disabled={usable.every(({ part }) => formSkipped.includes(part))}>Apply</button
+                    disabled={usable.every(({ part }) => formSkipped.includes(part))}
                   >
+                    Apply
+                  </button>
                 </div>
               </form>
             {:else if open === "actions"}
               <div class="preset-form button-row wrap">
-                <button type="button" class="with-icon" onclick={() => expand(preset, "rename")}
-                  ><Icon name="pencil" size={14} />Rename</button
-                >
-                <button type="button" class="with-icon" onclick={() => expand(preset, "update")}
-                  ><Icon name="reset" size={14} />Update…</button
-                >
-                <button type="button" class="with-icon" onclick={() => copy([preset], `Copied preset ${preset.name}.`)}
-                  ><Icon name="copy" size={14} />Copy JSON</button
-                >
-                <button type="button" class="with-icon danger" onclick={() => expand(preset, "delete")}
-                  ><Icon name="trash" size={14} />Delete…</button
-                >
+                <button type="button" class="with-icon" onclick={() => expand(preset, "rename")}>
+                  <Icon name="pencil" size={14} />Rename
+                </button>
+                <button type="button" class="with-icon" onclick={() => expand(preset, "update")}>
+                  <Icon name="reset" size={14} />Update…
+                </button>
+                <button type="button" class="with-icon" onclick={() => copy([preset], `Copied preset ${preset.name}.`)}>
+                  <Icon name="copy" size={14} />Copy JSON
+                </button>
+                <button type="button" class="with-icon danger" onclick={() => expand(preset, "delete")}>
+                  <Icon name="trash" size={14} />Delete…
+                </button>
               </div>
             {:else if open === "rename"}
               <form
@@ -464,8 +476,10 @@
                   <button
                     type="submit"
                     class="primary"
-                    disabled={!ready || options.every(({ part }) => formSkipped.includes(part))}>Update preset</button
+                    disabled={!ready || options.every(({ part }) => formSkipped.includes(part))}
                   >
+                    Update preset
+                  </button>
                 </div>
               </form>
             {:else if open === "delete"}
@@ -473,9 +487,9 @@
                 <p class="subtle">Delete “{preset.name}”? This cannot be undone.</p>
                 <div class="button-row">
                   <button type="button" class="quiet" onclick={close}>Cancel</button>
-                  <button type="button" class="danger" disabled={!ready} onclick={() => remove(preset)}
-                    >Delete preset</button
-                  >
+                  <button type="button" class="danger" disabled={!ready} onclick={() => remove(preset)}>
+                    Delete preset
+                  </button>
                 </div>
               </div>
             {/if}

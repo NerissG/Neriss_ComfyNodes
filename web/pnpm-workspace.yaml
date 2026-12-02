@@ -3,7 +3,7 @@ minimumReleaseAgeExclude:
   - svelte-check@4.7.0
   - vite@8.1.0 || 8.3.5
 overrides:
-  minimatch: ^11.0.1
+  minimatch: ^11.0.8
 auditConfig:
   ignoreGhsas:
     - GHSA-gcqx-w48m-w2h4

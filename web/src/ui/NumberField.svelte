@@ -91,14 +91,18 @@
         aria-label={`Decrease ${label}`}
         title={`−${nudge}`}
         {disabled}
-        onclick={() => nudgeBy(-nudge)}>−</button
-      >{@render control()}<button
+        onclick={() => nudgeBy(-nudge)}
+      >
+        −
+      </button>{@render control()}<button
         type="button"
         aria-label={`Increase ${label}`}
         title={`+${nudge}`}
         {disabled}
-        onclick={() => nudgeBy(nudge)}>+</button
+        onclick={() => nudgeBy(nudge)}
       >
+        +
+      </button>
     </div>
   {:else}{@render control()}{/if}
 {/snippet}

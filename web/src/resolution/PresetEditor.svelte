@@ -125,9 +125,9 @@
       <div class="button-row">
         {#if dirty}<span class="status">Unsaved changes</span>{/if}
         <button type="button" class="quiet" disabled={saving} onclick={onclose}>Cancel</button>
-        <button type="submit" class="primary" disabled={saving || loading || conflict || !drafts.length}
-          >{saving ? "Saving…" : "Save presets"}</button
-        >
+        <button type="submit" class="primary" disabled={saving || loading || conflict || !drafts.length}>
+          {saving ? "Saving…" : "Save presets"}
+        </button>
       </div>
     </header>
     {#if (error && drafts.length) || conflict}
@@ -139,9 +139,9 @@
             <p>Reloading discards this draft and replaces it with the server's latest presets.</p>
             <div class="button-row">
               <button type="button" disabled={loading} onclick={() => (confirmReload = false)}>Keep draft</button>
-              <button type="button" disabled={loading} onclick={() => void load(true)}
-                >{loading ? "Reloading…" : "Discard draft and reload"}</button
-              >
+              <button type="button" disabled={loading} onclick={() => void load(true)}>
+                {loading ? "Reloading…" : "Discard draft and reload"}
+              </button>
             </div>
           {:else}
             <button type="button" onclick={() => (confirmReload = true)}>Reload latest presets</button>
@@ -194,14 +194,16 @@
                 if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
                 event.preventDefault();
                 void move(index, index + (event.key === "ArrowUp" ? -1 : 1));
-              }}>⠿</button
+              }}
             >
-            <span class="ratio-shape" aria-hidden="true"
-              ><span
+              ⠿
+            </button>
+            <span class="ratio-shape" aria-hidden="true">
+              <span
                 style:width={`${(18 * draft.x) / Math.max(draft.x, draft.y)}px`}
                 style:height={`${(18 * draft.y) / Math.max(draft.x, draft.y)}px`}
-              ></span></span
-            >
+              ></span>
+            </span>
             <input
               aria-label={`Preset ${index + 1} name`}
               aria-invalid={duplicates.has(presetName(draft))}
@@ -237,24 +239,28 @@
               disabled={saving || draft.x === draft.y}
               aria-label={`Swap preset ${index + 1} orientation`}
               title="Swap orientation"
-              onclick={() => swap(draft)}><Icon name="swap-vertical" size={15} /></button
+              onclick={() => swap(draft)}
             >
+              <Icon name="swap-vertical" size={15} />
+            </button>
             <button
               type="button"
               class="icon-button reveal delete"
               disabled={saving || drafts.length === 1}
               aria-label={`Delete preset ${index + 1}`}
               title="Delete preset"
-              onclick={() => drafts.splice(index, 1)}><Icon name="trash" size={15} /></button
+              onclick={() => drafts.splice(index, 1)}
             >
+              <Icon name="trash" size={15} />
+            </button>
           </div>
         {/each}
       </AsyncState>
     </div>
     {#if drafts.length}
-      <button type="button" class="add-preset with-icon" disabled={saving || loading} onclick={add}
-        ><Icon name="plus" size={15} />Add preset</button
-      >
+      <button type="button" class="add-preset with-icon" disabled={saving || loading} onclick={add}>
+        <Icon name="plus" size={15} />Add preset
+      </button>
     {/if}
     <p class="sr-only" role="status" aria-live="polite">{announcement}</p>
   </form>

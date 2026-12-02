@@ -107,8 +107,8 @@
   <button type="button" onclick={() => open("ideogram")}>Open Ideogram editor</button>
   <button type="button" onclick={openPresetEditor}>Manage AR Presets</button>
   <button type="button" onclick={() => openLoraEditor(loraNode)}>Open Strength Editor</button>
-  <label
-    >Preview LoRA
+  <label>
+    Preview LoRA
     <select
       aria-label="Preview LoRA"
       bind:value={loraSelection}
@@ -116,14 +116,15 @@
         const widget = loraNode.widgets?.find((item) => item.name === "lora_name");
         if (widget) widget.value = loraSelection;
       }}
-      >{#each loraNames as name (name)}<option>{name}</option>{/each}</select
     >
+      {#each loraNames as name (name)}<option>{name}</option>{/each}
+    </select>
   </label>
   <pre data-testid="lora-state">{loraStateJson}</pre>
   <p data-testid="lora-globals">MODEL {loraModelStrength} / CLIP {loraClipStrength}</p>
   {#if params.get("seed") === "1"}<SeedPreview />{/if}
-  <label
-    >Resolution Selector preset
+  <label>
+    Resolution Selector preset
     <select
       bind:value={selectorValue}
       onchange={() => {

@@ -183,8 +183,10 @@
         input.focus();
         show();
       }
-    }}>⌄</button
+    }}
   >
+    ⌄
+  </button>
   <div
     bind:this={popup}
     popover="manual"

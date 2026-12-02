@@ -287,9 +287,9 @@
                           if (recording?.id === command.id && recording.index === index) recording = null;
                         }}
                       >
-                        {#if recording?.id === command.id && recording.index === index}<span class="recording-prompt"
-                            >Press keys…</span
-                          >
+                        {#if recording?.id === command.id && recording.index === index}<span class="recording-prompt">
+                            Press keys…
+                          </span>
                         {:else}<kbd>{formatBinding(value)}</kbd>{/if}
                       </button>
                       <button
@@ -298,8 +298,10 @@
                         aria-label={`Remove ${command.label} binding ${index + 1}`}
                         title="Remove shortcut"
                         disabled={saving}
-                        onclick={() => removeBinding(command.id, index)}>×</button
+                        onclick={() => removeBinding(command.id, index)}
                       >
+                        ×
+                      </button>
                     </div>
                   {:else}{#if recording?.id !== command.id}<small class="unassigned">Disabled</small>{/if}{/each}
                   {#if recording?.id === command.id && recording.index === null}
@@ -355,16 +357,20 @@
             recording = null;
             actionMenu = null;
             announcement = "Default shortcuts restored. Save to apply.";
-          }}><Icon name="reset" size={13} />Restore defaults</button
+          }}
         >
+          <Icon name="reset" size={13} />Restore defaults
+        </button>
         <button type="button" disabled={saving} onclick={onclose}>Cancel</button>
         <button
           type="button"
           class="primary"
           aria-label="Save shortcuts"
           disabled={saving || issues.length > 0 || !!recording}
-          onclick={save}>{saving ? "Saving…" : "Save changes"}</button
+          onclick={save}
         >
+          {saving ? "Saving…" : "Save changes"}
+        </button>
       </footer>
       {#if actionMenu && menuCommand}
         <div
@@ -382,16 +388,20 @@
             disabled={commandBindings(menuCommand.id, drafts).length >= 4}
             onclick={() => {
               if (menuCommand) void startRecording(menuCommand.id, null);
-            }}>Add shortcut</button
+            }}
           >
+            Add shortcut
+          </button>
           {#if drafts[menuCommand.id] !== undefined}
             <button
               type="button"
               aria-label={`Reset ${menuCommand.label}`}
               onclick={() => {
                 if (menuCommand) reset(menuCommand.id);
-              }}>Restore default</button
+              }}
             >
+              Restore default
+            </button>
           {/if}
           {#if commandBindings(menuCommand.id, drafts).length}
             <button
@@ -401,8 +411,10 @@
                   drafts = { ...drafts, [menuCommand.id]: [] };
                   closeActions();
                 }
-              }}>Disable command</button
+              }}
             >
+              Disable command
+            </button>
           {/if}
         </div>
       {/if}
